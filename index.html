@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VR Πινακοθήκη Pierce / ACG</title>
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<style>
+body { margin:0; font-family: Arial, sans-serif; background:#0d1328; }
+.hud { position:fixed; top:0; left:0; right:0; z-index:10; color:#fff; pointer-events:none; }
+.titlebar { background:rgba(22,24,38,0.84); text-align:center; padding:8px 12px; font-size:24px; font-weight:700; }
+.help { position:fixed; top:0; left:0; background:rgba(24,26,40,0.82); color:#fff; padding:14px 16px; border-radius:0 0 18px 0; max-width:760px; line-height:1.35; font-size:18px; }
+.help b { color:#8ec5ff; }
+</style>
+</head>
+<body>
+<div class="hud">
+  <div class="help"><b>VR Πινακοθήκη Pierce / ACG</b><br>Πάτησε <b>ENTER VR</b> για χρήση με VR μάσκα/Cardboard.<br>Κοίτα μία εικόνα για <b>5 δευτερόλεπτα</b> για να μεταφερθείς ευθεία μπροστά της.<br>Κοίτα έναν <b>κόκκινο κύκλο</b> στο δάπεδο για <b>2 δευτερόλεπτα</b> για teleport.</div>
+  <div class="titlebar">VR Πινακοθήκη Pierce / ACG</div>
+</div>
+<a-scene background="color: #0c1026">
+<a-assets>
+<img id="img_banner_title_png" src="assets/banner_title.png">
+<img id="img_banner_anniversary_png" src="assets/banner_anniversary.png">
+<img id="img_1875_png" src="assets/1875.png">
+<img id="img_1879_png" src="assets/1879.png">
+<img id="img_1885_png" src="assets/1885.png">
+<img id="img_1898_png" src="assets/1898.png">
+<img id="img_1910_png" src="assets/1910.png">
+<img id="img_1922_png" src="assets/1922.png">
+<img id="img_1923_png" src="assets/1923.png">
+<img id="img_1932_png" src="assets/1932.png">
+<img id="img_1936_png" src="assets/1936.png">
+<img id="img_1965_png" src="assets/1965.png">
+<img id="img_1973_png" src="assets/1973.png">
+<img id="img_2012_png" src="assets/2012.png">
+<img id="img_2022_png" src="assets/2022.png">
+<img id="img_2024_png" src="assets/2024.png">
+<img id="img_Gallery_Photo_1a_min_jpg" src="assets/Gallery_Photo_1a-min.jpg">
+<img id="img_Gallery_Photo_1b_min_jpg" src="assets/Gallery_Photo_1b-min.jpg">
+<img id="img_Gallery_Photo_1c_min_jpg" src="assets/Gallery_Photo_1c-min.jpg">
+<img id="img_Gallery_Photo_1_min_jpg" src="assets/Gallery_Photo_1-min.jpg">
+<img id="img_Gallery_Photo_2_min_jpg" src="assets/Gallery_Photo_2-min.jpg">
+<img id="img_Gallery_Photo_4_min_jpg" src="assets/Gallery_Photo_4-min.jpg">
+<img id="img_Gallery_Photo_5_min_jpg" src="assets/Gallery_Photo_5-min.jpg">
+<img id="img_Gallery_Photo_7_min_jpg" src="assets/Gallery_Photo_7-min.jpg">
+<img id="img_Gallery_Photo_9_min_jpg" src="assets/Gallery_Photo_9-min.jpg">
+<img id="img_Gallery_Photo_10_min_jpg" src="assets/Gallery_Photo_10-min.jpg">
+<img id="img_Gallery_Photo_12_min_jpg" src="assets/Gallery_Photo_12-min.jpg">
+<img id="img_Gallery_Photo_13_min_jpg" src="assets/Gallery_Photo_13-min.jpg">
+<img id="img_Gallery_Photo_14_min_jpg" src="assets/Gallery_Photo_14-min.jpg">
+<img id="img_Gallery_Photo_15_min_jpg" src="assets/Gallery_Photo_15-min.jpg">
+<img id="img_Gallery_Photo_16_min_jpg" src="assets/Gallery_Photo_16-min.jpg">
+<img id="img_Gallery_Photo_17_min_jpg" src="assets/Gallery_Photo_17-min.jpg">
+<img id="img_Gallery_Photo_18_min_jpg" src="assets/Gallery_Photo_18-min.jpg">
+<img id="img_Gallery_Photo_19_min_jpg" src="assets/Gallery_Photo_19-min.jpg">
+<img id="img_Gallery_Photo_20_min_jpg" src="assets/Gallery_Photo_20-min.jpg">
+<img id="img_Gallery_Photo_21_min_jpg" src="assets/Gallery_Photo_21-min.jpg">
+<img id="img_Gallery_Photo_22_min_jpg" src="assets/Gallery_Photo_22-min.jpg">
+<img id="img_Gallery_Photo_23_min_jpg" src="assets/Gallery_Photo_23-min.jpg">
+<img id="img_Gallery_Photo_25_min_jpg" src="assets/Gallery_Photo_25-min.jpg">
+<img id="img_Gallery_Photo_27_min_jpg" src="assets/Gallery_Photo_27-min.jpg">
+<img id="img_Gallery_Photo_28_min_jpg" src="assets/Gallery_Photo_28-min.jpg">
+<img id="img_Gallery_Photo_31_min_jpg" src="assets/Gallery_Photo_31-min.jpg">
+<img id="img_Gallery_Photo_33_min_jpg" src="assets/Gallery_Photo_33-min.jpg">
+<img id="img_Gallery_Photo_34_min_jpg" src="assets/Gallery_Photo_34-min.jpg">
+<img id="img_Gallery_Photo_35_min_jpg" src="assets/Gallery_Photo_35-min.jpg">
+<img id="img_Gallery_Photo_36_min_jpg" src="assets/Gallery_Photo_36-min.jpg">
+<img id="img_Gallery_Photo_40_min_jpg" src="assets/Gallery_Photo_40-min.jpg">
+<img id="img_Gallery_Piano_png" src="assets/Gallery_Piano.png">
+<img id="img_Gallery_Telescope_png" src="assets/Gallery_Telescope.png">
+<img id="img_gym_exercises_Pierce_60s_min_jpg" src="assets/gym_exercises_Pierce_60s-min.jpg">
+<img id="img_Aghia_Paraskevi_graduation_png" src="assets/Aghia_Paraskevi_graduation.png">
+<img id="img_liberation_athens2_jpg" src="assets/liberation-athens2.jpg">
+<img id="img_p01g2z8n_jpg" src="assets/p01g2z8n.jpg">
+<img id="img_poster_10_jpg" src="assets/poster_10.jpg">
+<img id="img_amerikaniko_kollegio_elladas_pierce_dimotiko_2__jpg" src="assets/amerikaniko-kollegio-elladas-pierce-dimotiko_2_.jpg">
+<img id="img_LIFE_AT_PIERCE_2022_PINELOPI_GERASIMOU_HIGH_58_0__jpg" src="assets/LIFE_AT_PIERCE_2022_PINELOPI_GERASIMOU_HIGH-58_0_.jpg">
+<img id="img_WALL_jpg" src="assets/WALL.jpg">
+<img id="img_FLOOR_jpg" src="assets/FLOOR.jpg">
+</a-assets>
+
+<a-entity id="rig" position="0.00 1.6 -39.60">
+  <a-camera wasd-controls="acceleration:45" look-controls>
+    <a-cursor fuse="true" fuse-timeout="2000" raycaster="objects: .hotspot, .artspot" material="color: #ff2a2a; shader: flat"></a-cursor>
+  </a-camera>
+</a-entity>
+
+<a-entity light="type: ambient; intensity: 1.0"></a-entity>
+<a-entity light="type: directional; intensity: 0.7" position="0 25 10"></a-entity>
+<a-entity light="type: point; intensity: 0.3" position="0 14 0"></a-entity>
+
+<a-plane rotation="-90 0 0" width="172" height="130" material="src: #img_FLOOR_jpg; repeat: 18 13"></a-plane>
+<a-box position="0 10.0 -65.0" width="172" height="20" depth="1" material="src: #img_WALL_jpg; repeat: 24 4"></a-box>
+<a-box position="0 10.0 65.0" width="172" height="20" depth="1" material="src: #img_WALL_jpg; repeat: 24 4"></a-box>
+<a-box position="-86.0 10.0 0" width="1" height="20" depth="130" material="src: #img_WALL_jpg; repeat: 18 4"></a-box>
+<a-box position="86.0 10.0 0" width="1" height="20" depth="130" material="src: #img_WALL_jpg; repeat: 18 4"></a-box>
+<a-plane position="0 19.95 0" rotation="90 0 0" width="172" height="130" color="#f2eee6"></a-plane>
+<a-entity class="artspot" data-target="0.00 1.6 -53.00" position="0 17.2 -64.4" rotation="0 0 0">
+      <a-plane src="#img_banner_title_png" width="57.20" height="5.96" material="shader: flat; side: double"></a-plane>
+      <a-plane width="57.64" height="6.40" position="0 0 -0.02" color="#f5f1eb"></a-plane>
+      <a-plane width="58.08" height="6.84" position="0 0 -0.04" color="#4e2f20"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="0.00 1.6 -53.00" position="0 8.8 -64.4" rotation="0 0 0">
+      <a-plane src="#img_banner_anniversary_png" width="29.40" height="11.70" material="shader: flat; side: double"></a-plane>
+      <a-plane width="29.82" height="12.12" position="0 0 -0.02" color="#f5f1eb"></a-plane>
+      <a-plane width="30.24" height="12.54" position="0 0 -0.04" color="#4e2f20"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="-60.48 1.6 53.37" position="-60.48 13.50 64.37" rotation="0 180 0">
+      <a-plane src="#img_1875_png" width="11.60" height="21.23" material="shader: flat; side: double"></a-plane>
+      <a-plane width="12.11" height="21.74" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="12.61" height="22.24" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="-51.84 1.6 53.37" position="-51.84 13.50 64.37" rotation="0 180 0">
+      <a-plane src="#img_1879_png" width="11.60" height="20.59" material="shader: flat; side: double"></a-plane>
+      <a-plane width="12.11" height="21.10" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="12.61" height="21.61" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="-43.20 1.6 53.37" position="-43.20 13.50 64.37" rotation="0 180 0">
+      <a-plane src="#img_1885_png" width="11.60" height="20.04" material="shader: flat; side: double"></a-plane>
+      <a-plane width="12.11" height="20.55" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="12.61" height="21.05" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="-34.56 1.6 53.37" position="-34.56 13.50 64.37" rotation="0 180 0">
+      <a-plane src="#img_1898_png" width="11.60" height="20.95" material="shader: flat; side: double"></a-plane>
+      <a-plane width="12.11" height="21.46" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="12.61" height="21.97" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="-25.92 1.6 53.37" position="-25.92 13.50 64.37" rotation="0 180 0">
+      <a-plane src="#img_1910_png" width="11.60" height="20.52" material="shader: flat; side: double"></a-plane>
+      <a-plane width="12.11" height="21.02" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="12.61" height="21.53" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="-17.28 1.6 53.37" position="-17.28 13.50 64.37" rotation="0 180 0">
+      <a-plane src="#img_1922_png" width="11.60" height="22.66" material="shader: flat; side: double"></a-plane>
+      <a-plane width="12.11" height="23.17" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="12.61" height="23.68" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="-8.64 1.6 53.37" position="-8.64 13.50 64.37" rotation="0 180 0">
+      <a-plane src="#img_1923_png" width="11.60" height="21.82" material="shader: flat; side: double"></a-plane>
+      <a-plane width="12.11" height="22.33" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="12.61" height="22.84" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="0.00 1.6 53.37" position="0.00 13.50 64.37" rotation="0 180 0">
+      <a-plane src="#img_1932_png" width="11.60" height="20.97" material="shader: flat; side: double"></a-plane>
+      <a-plane width="12.11" height="21.47" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="12.61" height="21.98" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="8.64 1.6 53.37" position="8.64 13.50 64.37" rotation="0 180 0">
+      <a-plane src="#img_1936_png" width="11.60" height="23.75" material="shader: flat; side: double"></a-plane>
+      <a-plane width="12.11" height="24.26" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="12.61" height="24.77" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="17.28 1.6 53.37" position="17.28 13.50 64.37" rotation="0 180 0">
+      <a-plane src="#img_1965_png" width="11.60" height="23.43" material="shader: flat; side: double"></a-plane>
+      <a-plane width="12.11" height="23.94" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="12.61" height="24.45" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="25.92 1.6 53.37" position="25.92 13.50 64.37" rotation="0 180 0">
+      <a-plane src="#img_1973_png" width="11.60" height="20.79" material="shader: flat; side: double"></a-plane>
+      <a-plane width="12.11" height="21.30" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="12.61" height="21.81" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="34.56 1.6 53.37" position="34.56 13.50 64.37" rotation="0 180 0">
+      <a-plane src="#img_2012_png" width="11.60" height="20.65" material="shader: flat; side: double"></a-plane>
+      <a-plane width="12.11" height="21.16" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="12.61" height="21.66" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="43.20 1.6 53.37" position="43.20 13.50 64.37" rotation="0 180 0">
+      <a-plane src="#img_2022_png" width="11.60" height="19.30" material="shader: flat; side: double"></a-plane>
+      <a-plane width="12.11" height="19.81" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="12.61" height="20.31" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="51.84 1.6 53.37" position="51.84 13.50 64.37" rotation="0 180 0">
+      <a-plane src="#img_2024_png" width="11.60" height="18.27" material="shader: flat; side: double"></a-plane>
+      <a-plane width="12.11" height="18.78" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="12.61" height="19.29" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="-76.18 1.6 -53.37" position="-76.18 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_1a_min_jpg" width="8.41" height="4.90" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.34" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="5.77" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="-70.13 1.6 -53.37" position="-70.13 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_1b_min_jpg" width="8.41" height="5.31" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.74" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="6.18" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="-64.83 1.6 -53.37" position="-64.83 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_1c_min_jpg" width="5.38" height="6.67" material="shader: flat; side: double"></a-plane>
+      <a-plane width="5.81" height="7.11" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="6.25" height="7.54" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="-59.54 1.6 -53.37" position="-59.54 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_1_min_jpg" width="8.41" height="5.39" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.83" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="6.26" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="-53.94 1.6 -53.37" position="-53.94 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_2_min_jpg" width="6.58" height="6.67" material="shader: flat; side: double"></a-plane>
+      <a-plane width="7.02" height="7.11" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="7.45" height="7.54" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="-48.34 1.6 -53.37" position="-48.34 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_4_min_jpg" width="8.41" height="4.89" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.32" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="5.76" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="-42.29 1.6 -53.37" position="-42.29 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_5_min_jpg" width="8.41" height="5.02" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.45" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="5.89" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="-36.24 1.6 -53.37" position="-36.24 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_7_min_jpg" width="8.41" height="5.77" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="6.21" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="6.64" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="-30.20 1.6 -53.37" position="-30.20 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_9_min_jpg" width="8.41" height="6.42" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="6.86" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="7.29" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="28.94 1.6 -53.37" position="28.94 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_10_min_jpg" width="8.41" height="5.08" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.51" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="5.94" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="34.99 1.6 -53.37" position="34.99 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_12_min_jpg" width="8.41" height="6.03" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="6.47" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="6.90" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="41.04 1.6 -53.37" position="41.04 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_13_min_jpg" width="8.41" height="5.09" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.52" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="5.96" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="47.09 1.6 -53.37" position="47.09 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_14_min_jpg" width="8.41" height="5.32" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.76" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="6.19" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="53.09 1.6 -53.37" position="53.09 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_15_min_jpg" width="8.21" height="6.67" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.64" height="7.11" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.08" height="7.54" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="59.08 1.6 -53.37" position="59.08 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_16_min_jpg" width="8.41" height="5.39" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.83" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="6.26" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="65.13 1.6 -53.37" position="65.13 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_17_min_jpg" width="8.41" height="6.37" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="6.80" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="7.24" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="71.18 1.6 -53.37" position="71.18 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_18_min_jpg" width="8.41" height="5.55" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.99" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="6.42" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="77.23 1.6 -53.37" position="77.23 5.80 -64.37" rotation="0 0 0">
+      <a-plane src="#img_Gallery_Photo_19_min_jpg" width="8.41" height="6.52" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="6.96" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="7.39" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 -55.42" position="85.97 5.80 -55.42" rotation="0 -90 0">
+      <a-plane src="#img_Gallery_Photo_20_min_jpg" width="5.03" height="6.67" material="shader: flat; side: double"></a-plane>
+      <a-plane width="5.47" height="7.11" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="5.90" height="7.54" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 -50.21" position="85.97 5.80 -50.21" rotation="0 -90 0">
+      <a-plane src="#img_Gallery_Photo_21_min_jpg" width="8.41" height="5.58" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="6.02" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="6.45" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 -44.16" position="85.97 5.80 -44.16" rotation="0 -90 0">
+      <a-plane src="#img_Gallery_Photo_22_min_jpg" width="8.41" height="6.21" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="6.64" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="7.08" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 -38.11" position="85.97 5.80 -38.11" rotation="0 -90 0">
+      <a-plane src="#img_Gallery_Photo_23_min_jpg" width="8.41" height="5.50" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.93" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="6.37" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 -32.06" position="85.97 5.80 -32.06" rotation="0 -90 0">
+      <a-plane src="#img_Gallery_Photo_25_min_jpg" width="8.41" height="5.34" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.77" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="6.21" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 -26.01" position="85.97 5.80 -26.01" rotation="0 -90 0">
+      <a-plane src="#img_Gallery_Photo_27_min_jpg" width="8.41" height="4.86" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.29" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="5.73" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 -19.99" position="85.97 5.80 -19.99" rotation="0 -90 0">
+      <a-plane src="#img_Gallery_Photo_28_min_jpg" width="8.31" height="6.67" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.74" height="7.11" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.18" height="7.54" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 -13.97" position="85.97 5.80 -13.97" rotation="0 -90 0">
+      <a-plane src="#img_Gallery_Photo_31_min_jpg" width="8.41" height="6.45" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="6.89" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="7.32" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 -7.92" position="85.97 5.80 -7.92" rotation="0 -90 0">
+      <a-plane src="#img_Gallery_Photo_33_min_jpg" width="8.41" height="5.48" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.92" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="6.35" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 -2.83" position="85.97 5.80 -2.83" rotation="0 -90 0">
+      <a-plane src="#img_Gallery_Photo_34_min_jpg" width="4.57" height="6.67" material="shader: flat; side: double"></a-plane>
+      <a-plane width="5.00" height="7.11" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="5.44" height="7.54" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 1.86" position="85.97 5.80 1.86" rotation="0 -90 0">
+      <a-plane src="#img_Gallery_Photo_35_min_jpg" width="6.80" height="6.67" material="shader: flat; side: double"></a-plane>
+      <a-plane width="7.24" height="7.11" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="7.67" height="7.54" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 7.52" position="85.97 5.80 7.52" rotation="0 -90 0">
+      <a-plane src="#img_Gallery_Photo_36_min_jpg" width="8.41" height="4.97" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.41" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="5.84" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 13.56" position="85.97 5.80 13.56" rotation="0 -90 0">
+      <a-plane src="#img_Gallery_Photo_40_min_jpg" width="8.41" height="6.10" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="6.54" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="6.97" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 18.86" position="85.97 5.80 18.86" rotation="0 -90 0">
+      <a-plane src="#img_Gallery_Piano_png" width="5.38" height="6.67" material="shader: flat; side: double"></a-plane>
+      <a-plane width="5.81" height="7.11" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="6.25" height="7.54" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 23.40" position="85.97 5.80 23.40" rotation="0 -90 0">
+      <a-plane src="#img_Gallery_Telescope_png" width="5.38" height="6.67" material="shader: flat; side: double"></a-plane>
+      <a-plane width="5.81" height="7.11" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="6.25" height="7.54" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 28.68" position="85.97 5.80 28.68" rotation="0 -90 0">
+      <a-plane src="#img_gym_exercises_Pierce_60s_min_jpg" width="8.32" height="6.67" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.76" height="7.11" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.19" height="7.54" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 34.02" position="85.97 5.80 34.02" rotation="0 -90 0">
+      <a-plane src="#img_Aghia_Paraskevi_graduation_png" width="5.64" height="6.67" material="shader: flat; side: double"></a-plane>
+      <a-plane width="6.08" height="7.11" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="6.51" height="7.54" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 39.38" position="85.97 5.80 39.38" rotation="0 -90 0">
+      <a-plane src="#img_liberation_athens2_jpg" width="8.41" height="6.22" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="6.66" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="7.09" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 45.42" position="85.97 5.80 45.42" rotation="0 -90 0">
+      <a-plane src="#img_p01g2z8n_jpg" width="8.41" height="4.73" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.16" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="5.60" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 51.35" position="85.97 5.80 51.35" rotation="0 -90 0">
+      <a-plane src="#img_poster_10_jpg" width="7.90" height="6.67" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.34" height="7.11" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="8.77" height="7.54" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="74.97 1.6 57.27" position="85.97 5.80 57.27" rotation="0 -90 0">
+      <a-plane src="#img_amerikaniko_kollegio_elladas_pierce_dimotiko_2__jpg" width="8.41" height="5.25" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="5.68" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="6.12" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+<a-entity class="artspot" data-target="76.18 1.6 53.37" position="76.18 5.80 64.37" rotation="0 180 0">
+      <a-plane src="#img_LIFE_AT_PIERCE_2022_PINELOPI_GERASIMOU_HIGH_58_0__jpg" width="8.41" height="5.60" material="shader: flat; side: double"></a-plane>
+      <a-plane width="8.84" height="6.03" position="0 0 -0.02" color="#f4f0ea"></a-plane>
+      <a-plane width="9.28" height="6.47" position="0 0 -0.04" color="#5c3a21"></a-plane>
+    </a-entity>
+
+
+<a-circle class="hotspot" data-target="-60.48 1.6 53.37" position="-60.48 0.06 53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-60.48 1.6 44.37" position="-60.48 0.06 44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="-60.48 1.6 35.37" position="-60.48 0.06 35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="-51.84 1.6 53.37" position="-51.84 0.06 53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-51.84 1.6 44.37" position="-51.84 0.06 44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="-51.84 1.6 35.37" position="-51.84 0.06 35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="-43.20 1.6 53.37" position="-43.20 0.06 53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-43.20 1.6 44.37" position="-43.20 0.06 44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="-43.20 1.6 35.37" position="-43.20 0.06 35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="-34.56 1.6 53.37" position="-34.56 0.06 53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-34.56 1.6 44.37" position="-34.56 0.06 44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="-34.56 1.6 35.37" position="-34.56 0.06 35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="-25.92 1.6 53.37" position="-25.92 0.06 53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-25.92 1.6 44.37" position="-25.92 0.06 44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="-25.92 1.6 35.37" position="-25.92 0.06 35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="-17.28 1.6 53.37" position="-17.28 0.06 53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-17.28 1.6 44.37" position="-17.28 0.06 44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="-17.28 1.6 35.37" position="-17.28 0.06 35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="-8.64 1.6 53.37" position="-8.64 0.06 53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-8.64 1.6 44.37" position="-8.64 0.06 44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="-8.64 1.6 35.37" position="-8.64 0.06 35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="0.00 1.6 53.37" position="0.00 0.06 53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="0.00 1.6 44.37" position="0.00 0.06 44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="0.00 1.6 35.37" position="0.00 0.06 35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="8.64 1.6 53.37" position="8.64 0.06 53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="8.64 1.6 44.37" position="8.64 0.06 44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="8.64 1.6 35.37" position="8.64 0.06 35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="17.28 1.6 53.37" position="17.28 0.06 53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="17.28 1.6 44.37" position="17.28 0.06 44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="17.28 1.6 35.37" position="17.28 0.06 35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="25.92 1.6 53.37" position="25.92 0.06 53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="25.92 1.6 44.37" position="25.92 0.06 44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="25.92 1.6 35.37" position="25.92 0.06 35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="34.56 1.6 53.37" position="34.56 0.06 53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="34.56 1.6 44.37" position="34.56 0.06 44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="34.56 1.6 35.37" position="34.56 0.06 35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="43.20 1.6 53.37" position="43.20 0.06 53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="43.20 1.6 44.37" position="43.20 0.06 44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="43.20 1.6 35.37" position="43.20 0.06 35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="51.84 1.6 53.37" position="51.84 0.06 53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="51.84 1.6 44.37" position="51.84 0.06 44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="51.84 1.6 35.37" position="51.84 0.06 35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="-76.18 1.6 -53.37" position="-76.18 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-76.18 1.6 -44.37" position="-76.18 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="-76.18 1.6 -35.37" position="-76.18 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="-70.13 1.6 -53.37" position="-70.13 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-70.13 1.6 -44.37" position="-70.13 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="-70.13 1.6 -35.37" position="-70.13 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="-64.83 1.6 -53.37" position="-64.83 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-64.83 1.6 -44.37" position="-64.83 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="-64.83 1.6 -35.37" position="-64.83 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="-59.54 1.6 -53.37" position="-59.54 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-59.54 1.6 -44.37" position="-59.54 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="-59.54 1.6 -35.37" position="-59.54 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="-53.94 1.6 -53.37" position="-53.94 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-53.94 1.6 -44.37" position="-53.94 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="-53.94 1.6 -35.37" position="-53.94 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="-48.34 1.6 -53.37" position="-48.34 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-48.34 1.6 -44.37" position="-48.34 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="-48.34 1.6 -35.37" position="-48.34 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="-42.29 1.6 -53.37" position="-42.29 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-42.29 1.6 -44.37" position="-42.29 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="-42.29 1.6 -35.37" position="-42.29 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="-36.24 1.6 -53.37" position="-36.24 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-36.24 1.6 -44.37" position="-36.24 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="-36.24 1.6 -35.37" position="-36.24 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="-30.20 1.6 -53.37" position="-30.20 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-30.20 1.6 -44.37" position="-30.20 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="-30.20 1.6 -35.37" position="-30.20 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="28.94 1.6 -53.37" position="28.94 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="28.94 1.6 -44.37" position="28.94 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="28.94 1.6 -35.37" position="28.94 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="34.99 1.6 -53.37" position="34.99 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="34.99 1.6 -44.37" position="34.99 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="34.99 1.6 -35.37" position="34.99 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="41.04 1.6 -53.37" position="41.04 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="41.04 1.6 -44.37" position="41.04 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="41.04 1.6 -35.37" position="41.04 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="47.09 1.6 -53.37" position="47.09 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="47.09 1.6 -44.37" position="47.09 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="47.09 1.6 -35.37" position="47.09 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="53.09 1.6 -53.37" position="53.09 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="53.09 1.6 -44.37" position="53.09 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="53.09 1.6 -35.37" position="53.09 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="59.08 1.6 -53.37" position="59.08 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="59.08 1.6 -44.37" position="59.08 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="59.08 1.6 -35.37" position="59.08 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="65.13 1.6 -53.37" position="65.13 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.13 1.6 -44.37" position="65.13 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="65.13 1.6 -35.37" position="65.13 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="71.18 1.6 -53.37" position="71.18 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="71.18 1.6 -44.37" position="71.18 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="71.18 1.6 -35.37" position="71.18 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="77.23 1.6 -53.37" position="77.23 0.06 -53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="77.23 1.6 -44.37" position="77.23 0.06 -44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="77.23 1.6 -35.37" position="77.23 0.06 -35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 -55.42" position="74.97 0.06 -55.42" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 -55.42" position="65.97 0.06 -55.42" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 -55.42" position="56.97 0.06 -55.42" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 -50.21" position="74.97 0.06 -50.21" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 -50.21" position="65.97 0.06 -50.21" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 -50.21" position="56.97 0.06 -50.21" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 -44.16" position="74.97 0.06 -44.16" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 -44.16" position="65.97 0.06 -44.16" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 -44.16" position="56.97 0.06 -44.16" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 -38.11" position="74.97 0.06 -38.11" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 -38.11" position="65.97 0.06 -38.11" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 -38.11" position="56.97 0.06 -38.11" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 -32.06" position="74.97 0.06 -32.06" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 -32.06" position="65.97 0.06 -32.06" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 -32.06" position="56.97 0.06 -32.06" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 -26.01" position="74.97 0.06 -26.01" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 -26.01" position="65.97 0.06 -26.01" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 -26.01" position="56.97 0.06 -26.01" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 -19.99" position="74.97 0.06 -19.99" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 -19.99" position="65.97 0.06 -19.99" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 -19.99" position="56.97 0.06 -19.99" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 -13.97" position="74.97 0.06 -13.97" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 -13.97" position="65.97 0.06 -13.97" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 -13.97" position="56.97 0.06 -13.97" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 -7.92" position="74.97 0.06 -7.92" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 -7.92" position="65.97 0.06 -7.92" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 -7.92" position="56.97 0.06 -7.92" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 -2.83" position="74.97 0.06 -2.83" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 -2.83" position="65.97 0.06 -2.83" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 -2.83" position="56.97 0.06 -2.83" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 1.86" position="74.97 0.06 1.86" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 1.86" position="65.97 0.06 1.86" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 1.86" position="56.97 0.06 1.86" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 7.52" position="74.97 0.06 7.52" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 7.52" position="65.97 0.06 7.52" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 7.52" position="56.97 0.06 7.52" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 13.56" position="74.97 0.06 13.56" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 13.56" position="65.97 0.06 13.56" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 13.56" position="56.97 0.06 13.56" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 18.86" position="74.97 0.06 18.86" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 18.86" position="65.97 0.06 18.86" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 18.86" position="56.97 0.06 18.86" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 23.40" position="74.97 0.06 23.40" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 23.40" position="65.97 0.06 23.40" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 23.40" position="56.97 0.06 23.40" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 28.68" position="74.97 0.06 28.68" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 28.68" position="65.97 0.06 28.68" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 28.68" position="56.97 0.06 28.68" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 34.02" position="74.97 0.06 34.02" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 34.02" position="65.97 0.06 34.02" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 34.02" position="56.97 0.06 34.02" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 39.38" position="74.97 0.06 39.38" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 39.38" position="65.97 0.06 39.38" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 39.38" position="56.97 0.06 39.38" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 45.42" position="74.97 0.06 45.42" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 45.42" position="65.97 0.06 45.42" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 45.42" position="56.97 0.06 45.42" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 51.35" position="74.97 0.06 51.35" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 51.35" position="65.97 0.06 51.35" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 51.35" position="56.97 0.06 51.35" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="74.97 1.6 57.27" position="74.97 0.06 57.27" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="65.97 1.6 57.27" position="65.97 0.06 57.27" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="56.97 1.6 57.27" position="56.97 0.06 57.27" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="76.18 1.6 53.37" position="76.18 0.06 53.37" rotation="-90 0 0" radius="0.85" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="76.18 1.6 44.37" position="76.18 0.06 44.37" rotation="-90 0 0" radius="0.68" color="#ff3b3b" material="shader: flat; opacity:0.95"></a-circle>
+<a-circle class="hotspot" data-target="76.18 1.6 35.37" position="76.18 0.06 35.37" rotation="-90 0 0" radius="0.55" color="#ff6666" material="shader: flat; opacity:0.92"></a-circle>
+<a-circle class="hotspot" data-target="-18.00 1.6 -54.00" position="-18.00 0.06 -54.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-18.00 1.6 -45.00" position="-18.00 0.06 -45.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-18.00 1.6 -36.00" position="-18.00 0.06 -36.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-18.00 1.6 -27.00" position="-18.00 0.06 -27.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-18.00 1.6 -18.00" position="-18.00 0.06 -18.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-18.00 1.6 -9.00" position="-18.00 0.06 -9.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-18.00 1.6 0.00" position="-18.00 0.06 0.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-18.00 1.6 9.00" position="-18.00 0.06 9.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-18.00 1.6 18.00" position="-18.00 0.06 18.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-18.00 1.6 27.00" position="-18.00 0.06 27.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-18.00 1.6 36.00" position="-18.00 0.06 36.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-18.00 1.6 45.00" position="-18.00 0.06 45.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-18.00 1.6 54.00" position="-18.00 0.06 54.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="18.00 1.6 -54.00" position="18.00 0.06 -54.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="18.00 1.6 -45.00" position="18.00 0.06 -45.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="18.00 1.6 -36.00" position="18.00 0.06 -36.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="18.00 1.6 -27.00" position="18.00 0.06 -27.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="18.00 1.6 -18.00" position="18.00 0.06 -18.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="18.00 1.6 -9.00" position="18.00 0.06 -9.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="18.00 1.6 0.00" position="18.00 0.06 0.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="18.00 1.6 9.00" position="18.00 0.06 9.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="18.00 1.6 18.00" position="18.00 0.06 18.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="18.00 1.6 27.00" position="18.00 0.06 27.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="18.00 1.6 36.00" position="18.00 0.06 36.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="18.00 1.6 45.00" position="18.00 0.06 45.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="18.00 1.6 54.00" position="18.00 0.06 54.00" rotation="-90 0 0" radius="0.65" color="#ff1a1a" material="shader: flat; opacity:0.98"></a-circle>
+<a-circle class="hotspot" data-target="-72.00 1.6 -12.00" position="-72.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="-63.00 1.6 -12.00" position="-63.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="-54.00 1.6 -12.00" position="-54.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="-45.00 1.6 -12.00" position="-45.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="-36.00 1.6 -12.00" position="-36.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="-27.00 1.6 -12.00" position="-27.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="-18.00 1.6 -12.00" position="-18.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="-9.00 1.6 -12.00" position="-9.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="0.00 1.6 -12.00" position="0.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="9.00 1.6 -12.00" position="9.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="18.00 1.6 -12.00" position="18.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="27.00 1.6 -12.00" position="27.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="36.00 1.6 -12.00" position="36.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="45.00 1.6 -12.00" position="45.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="54.00 1.6 -12.00" position="54.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="63.00 1.6 -12.00" position="63.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="72.00 1.6 -12.00" position="72.00 0.06 -12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="-72.00 1.6 12.00" position="-72.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="-63.00 1.6 12.00" position="-63.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="-54.00 1.6 12.00" position="-54.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="-45.00 1.6 12.00" position="-45.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="-36.00 1.6 12.00" position="-36.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="-27.00 1.6 12.00" position="-27.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="-18.00 1.6 12.00" position="-18.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="-9.00 1.6 12.00" position="-9.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="0.00 1.6 12.00" position="0.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="9.00 1.6 12.00" position="9.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="18.00 1.6 12.00" position="18.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="27.00 1.6 12.00" position="27.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="36.00 1.6 12.00" position="36.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="45.00 1.6 12.00" position="45.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="54.00 1.6 12.00" position="54.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="63.00 1.6 12.00" position="63.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+<a-circle class="hotspot" data-target="72.00 1.6 12.00" position="72.00 0.06 12.00" rotation="-90 0 0" radius="0.52" color="#ff4a4a" material="shader: flat; opacity:0.94"></a-circle>
+
+</a-scene>
+<script>
+const cameraRig = document.querySelector('#rig');
+function setupFuseTeleport(selector, delay) {
+  document.querySelectorAll(selector).forEach(el => {
+    let timer = null;
+    el.addEventListener('mouseenter', () => {
+      timer = setTimeout(() => {
+        const t = el.getAttribute('data-target');
+        if (t) cameraRig.setAttribute('position', t);
+      }, delay);
+    });
+    el.addEventListener('mouseleave', () => { if (timer) clearTimeout(timer); });
+  });
+}
+setupFuseTeleport('.artspot', 5000);
+setupFuseTeleport('.hotspot', 2000);
+</script>
+</body>
+</html>
